@@ -106,7 +106,7 @@ When running vision-language models (such as SmolVLM, Qwen2-VL, or LLaVA) on App
 
 $$\text{Tokens}_{\text{visual}} = \left(\frac{H_{\text{img}}}{P}\right) \times \left(\frac{W_{\text{img}}}{P}\right)$$
 
-Where $P$ is the patch size (typically 14 or 16 pixels). For an unconstrained image, this produces over 1,000 visual tokens, leading to quadratic attention memory allocations ($\mathcal{O}(N^2)$) that spike VRAM beyond 8 GB and instantly trigger kernel panics or process termination on 16 GB machines.
+Where $P$ is the patch size (typically 14 or 16 pixels). For an unconstrained image, this produces over 1,000 visual tokens, leading to quadratic attention memory allocations $(\mathcal{O}(N^2))$ that spike VRAM beyond 8 GB and instantly trigger kernel panics or process termination on 16 GB machines.
 
 **Imaginator's Mitigation Strategy:**
 1. **Geometric Pre-Scaling**: Downscales images to an optimal 224px envelope before passing them to the SmolVLM vision encoder.
